@@ -124,6 +124,7 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
 .brand__mark{ color:var(--coral); }
 .brand__mark--dark{ color:var(--ink); }
 .brand__mark--light{ color:var(--yellow); }
+.brand__logo{ height:52px; width:auto; display:block; }
 
 .nav{ display:flex; align-items:center; gap:30px; }
 .nav__link{
@@ -171,6 +172,20 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
 
 .hero__title{ font-size:clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom:.4em; }
 .hero__desc{ font-size:1.08rem; max-width:520px; }
+
+.hero__card{
+  background:var(--white); border-radius:var(--radius-lg);
+  padding:36px 40px; max-width:480px;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+}
+.hero__card-logo{ height:100px; width:auto; margin:0 auto 14px; }
+.hero__card-tagline{
+  font-family:var(--font-display); font-weight:600; font-size:1.3rem;
+  color:var(--ink); margin-bottom:14px;
+}
+.hero__card-desc{ font-size:.98rem; margin:0; }
+
 .hero__actions{ display:flex; flex-wrap:wrap; gap:16px; margin:28px 0 44px; }
 
 .hero__stats{ display:grid; grid-template-columns:repeat(4,auto); gap:28px; }

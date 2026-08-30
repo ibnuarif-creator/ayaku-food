@@ -4,6 +4,11 @@ Draft.zip
 Draft Ayaku.pdf
 AYAKUFOOD Bisnis Plan  (4).pdf.pdf
 
+# Working/reference files — not site assets
+/Logo.png
+/beranda.png
+/pakethosting.png
+
 # OS junk
 .DS_Store
 Thumbs.db
