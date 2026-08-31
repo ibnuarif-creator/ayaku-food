@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $password = (string) ($_POST['password'] ?? '');
             $config = load_admin_config();
 
-            if ($config && hash_equals($config['username'], $username) && password_verify($password, $config['password_hash'])) {
+            if ($config && hash_equals(strtolower($config['username']), strtolower($username)) && password_verify($password, $config['password_hash'])) {
                 clear_attempts($ip);
                 log_in_user($username);
                 header('Location: index.php');
