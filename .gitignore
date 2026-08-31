@@ -9,6 +9,13 @@ AYAKUFOOD Bisnis Plan  (4).pdf.pdf
 /beranda.png
 /pakethosting.png
 
+# Admin panel — credentials, rate-limit data, and uploaded content are
+# server-managed after go-live, not tracked in git.
+includes/admin_config.json
+includes/login_attempts.json
+images/menu-uploads/*
+!images/menu-uploads/.htaccess
+
 # OS junk
 .DS_Store
 Thumbs.db

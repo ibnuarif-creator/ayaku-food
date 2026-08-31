@@ -1,0 +1,37 @@
+[
+    {
+        "id": "siomay-ikan-tuna",
+        "name": "Siomay Ikan Tuna",
+        "description": "Cita rasa autentik dengan isi ikan tuna segar pilihan.",
+        "price": 30000,
+        "image": "https://images.unsplash.com/photo-1687426737054-8de0a7e55c67?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        "id": "siomay-tuna-keju",
+        "name": "Siomay Tuna Keju",
+        "description": "Perpaduan gurih keju dan lembutnya isian ikan tuna.",
+        "price": null,
+        "image": "https://images.unsplash.com/photo-1717768448876-d62cd1f3182e?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        "id": "siomay-tuna-telur",
+        "name": "Siomay Tuna Telur",
+        "description": "Isian telur creamy berpadu dengan tuna premium.",
+        "price": null,
+        "image": "https://images.unsplash.com/photo-1635844035031-72e3a3ff1e42?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        "id": "siomay-tuna-tahu",
+        "name": "Siomay Tuna Tahu",
+        "description": "Tekstur lembut tahu dengan cita rasa tuna yang khas.",
+        "price": null,
+        "image": "https://images.unsplash.com/photo-1663858636859-8e528b323555?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        "id": "batagor-ikan-tuna",
+        "name": "Batagor Ikan Tuna",
+        "description": "Renyah di luar, gurih tuna premium di dalam.",
+        "price": null,
+        "image": "https://images.unsplash.com/photo-1604632910659-cb3e04cacae5?auto=format&fit=crop&w=600&q=80"
+    }
+]

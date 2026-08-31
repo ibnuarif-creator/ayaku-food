@@ -343,6 +343,13 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
 .footer__col{ display:flex; flex-direction:column; gap:10px; font-size:.9rem; }
 .footer__col a:hover{ color:var(--orange); }
 .footer__bottom{ padding:22px 0; text-align:center; font-size:.82rem; }
+.footer__bottom-inner{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+.footer__bottom-inner p{ margin:0; }
+.footer__internal-link{
+  font-size:.72rem; color:rgba(255,255,255,.35);
+  transition:color .2s var(--ease);
+}
+.footer__internal-link:hover{ color:rgba(255,255,255,.6); }
 
 /* ===================== Floating WhatsApp ===================== */
 .fab-wa{
