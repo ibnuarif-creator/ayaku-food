@@ -79,11 +79,11 @@ $csrf = csrf_token();
       <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
 
       <label>Username
-        <input type="text" name="username" required minlength="3" autocomplete="username">
+        <input type="text" name="username" required <?= $isSetup ? 'minlength="3"' : '' ?> autocomplete="username">
       </label>
 
       <label>Password
-        <input type="password" name="password" required minlength="8" autocomplete="<?= $isSetup ? 'new-password' : 'current-password' ?>">
+        <input type="password" name="password" required <?= $isSetup ? 'minlength="8"' : '' ?> autocomplete="<?= $isSetup ? 'new-password' : 'current-password' ?>">
       </label>
 
       <?php if ($isSetup): ?>
