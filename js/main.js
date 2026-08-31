@@ -34,6 +34,57 @@
     });
   }
 
+  /* ---------- About slideshow ---------- */
+  (function initSlideshow() {
+    var root = document.getElementById("aboutSlideshow");
+    if (!root) return;
+
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".slideshow__img"));
+    var dots = Array.prototype.slice.call(root.querySelectorAll(".slideshow__dot"));
+    if (slides.length < 2) return;
+
+    var current = 0;
+    var timer = null;
+    var INTERVAL_MS = 3000;
+
+    function goTo(index) {
+      slides[current].classList.remove("is-active");
+      dots[current] && dots[current].classList.remove("is-active");
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add("is-active");
+      dots[current] && dots[current].classList.add("is-active");
+    }
+
+    function next() {
+      goTo(current + 1);
+    }
+
+    function start() {
+      if (reduceMotion) return;
+      stop();
+      timer = setInterval(next, INTERVAL_MS);
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () {
+        goTo(i);
+        start(); // restart the timer so it doesn't jump right after a manual click
+      });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+
+    start();
+  })();
+
   var WHATSAPP_NUMBER = "6281319001831";
   var WHATSAPP_ICON =
     '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.05 2Zm5.8 14.13c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.11 1.01-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.32.02.51-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.29.29-.12.57.16.28.73 1.2 1.57 1.95 1.08.96 1.99 1.26 2.27 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.37-.23.63-.14.26.09 1.66.78 1.94.93.28.14.47.21.53.33.07.12.07.68-.17 1.36Z"/></svg>';
