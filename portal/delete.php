@@ -35,7 +35,7 @@ if (!save_menu($remaining)) {
 }
 
 // Best-effort cleanup of the uploaded file (only if it lives in our own uploads folder).
-if ($removedImage && str_starts_with($removedImage, UPLOAD_URL_PATH)) {
+if ($removedImage && strpos($removedImage, UPLOAD_URL_PATH) === 0) {
     $path = __DIR__ . '/../' . $removedImage;
     if (is_file($path)) {
         @unlink($path);
