@@ -87,6 +87,25 @@
     '" target="_blank" rel="noopener" class="btn btn--dark btn--sm">Tanya Harga Bulk</a>' +
     "</div></article>";
 
+  function loadHeroImage() {
+    var heroImg = document.getElementById("heroImage");
+    if (!heroImg) return Promise.resolve();
+
+    return fetch("data/settings.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Failed to load settings.json");
+        return res.json();
+      })
+      .then(function (settings) {
+        if (settings && settings.hero_image) {
+          heroImg.src = settings.hero_image;
+        }
+      })
+      .catch(function (err) {
+        console.error("[Ayaku Food] Gagal memuat foto hero:", err);
+      });
+  }
+
   function renderMenu() {
     var grid = document.getElementById("menuGrid");
     if (!grid) return Promise.resolve();
@@ -203,5 +222,6 @@
     }
   }
 
+  loadHeroImage();
   renderMenu().then(initDynamicBehaviors);
 })();

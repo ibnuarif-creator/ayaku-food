@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
 $items = load_menu();
+$settings = load_settings();
 $editItem = null;
 if (isset($_GET['edit'])) {
     foreach ($items as $it) {
@@ -45,6 +46,21 @@ $csrf = csrf_token();
     <?php endif; ?>
 
     <section class="portal-card">
+      <h2>Foto Hero (Beranda)</h2>
+      <p class="portal-card__hint">Foto besar di sebelah kanan halaman Beranda.</p>
+      <form method="post" action="save-settings.php" enctype="multipart/form-data" class="menu-form">
+        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+        <img src="<?= e(admin_image_src($settings['hero_image'])) ?>" alt="" class="menu-form__preview menu-form__preview--wide">
+        <label>Ganti Foto
+          <input type="file" name="hero_image" accept="image/jpeg,image/png,image/webp" required>
+        </label>
+        <div class="menu-form__actions">
+          <button type="submit" class="btn-primary">Simpan Foto Hero</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="portal-card">
       <h2><?= $editItem ? 'Edit Menu' : 'Tambah Menu Baru' ?></h2>
       <form method="post" action="save.php" enctype="multipart/form-data" class="menu-form">
         <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
@@ -69,7 +85,7 @@ $csrf = csrf_token();
         </label>
 
         <?php if ($editItem): ?>
-          <img src="<?= e($editItem['image']) ?>" alt="" class="menu-form__preview">
+          <img src="<?= e(admin_image_src($editItem['image'])) ?>" alt="" class="menu-form__preview">
         <?php endif; ?>
 
         <div class="menu-form__actions">
@@ -86,7 +102,7 @@ $csrf = csrf_token();
       <div class="menu-list">
         <?php foreach ($items as $item): ?>
           <div class="menu-list__row">
-            <img src="<?= e($item['image']) ?>" alt="">
+            <img src="<?= e(admin_image_src($item['image'])) ?>" alt="">
             <div class="menu-list__info">
               <strong><?= e($item['name']) ?></strong>
               <span><?= e($item['description']) ?></span>

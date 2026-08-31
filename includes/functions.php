@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 define('DATA_DIR', __DIR__ . '/../data');
 define('MENU_FILE', DATA_DIR . '/menu.json');
+define('SETTINGS_FILE', DATA_DIR . '/settings.json');
 define('CONFIG_FILE', __DIR__ . '/admin_config.json');
 define('ATTEMPTS_FILE', __DIR__ . '/login_attempts.json');
 define('UPLOAD_DIR', __DIR__ . '/../images/menu-uploads');
@@ -40,6 +41,29 @@ function save_menu(array $items): bool
         return false;
     }
     return rename($tmp, MENU_FILE);
+}
+
+/** Read site-wide settings (currently just the hero photo). */
+function load_settings(): array
+{
+    if (!is_file(SETTINGS_FILE)) {
+        return ['hero_image' => 'images/makanan.jpeg'];
+    }
+    $data = json_decode((string) file_get_contents(SETTINGS_FILE), true);
+    return is_array($data) ? $data : ['hero_image' => 'images/makanan.jpeg'];
+}
+
+function save_settings(array $settings): bool
+{
+    $json = json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    if ($json === false) {
+        return false;
+    }
+    $tmp = SETTINGS_FILE . '.tmp';
+    if (file_put_contents($tmp, $json, LOCK_EX) === false) {
+        return false;
+    }
+    return rename($tmp, SETTINGS_FILE);
 }
 
 function generate_item_id(string $name): string
@@ -189,4 +213,17 @@ function verify_csrf(?string $token): bool
 function e(?string $str): string
 {
     return htmlspecialchars((string) $str, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Build an <img src> usable from inside /portal/ for a path stored relative to the
+ * site root (e.g. "images/menu-uploads/x.jpg"). Absolute URLs pass through unchanged.
+ */
+function admin_image_src(?string $path): string
+{
+    $path = (string) $path;
+    if ($path === '' || preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    return '../' . $path;
 }

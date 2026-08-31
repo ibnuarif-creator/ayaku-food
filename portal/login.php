@@ -94,6 +94,8 @@ $csrf = csrf_token();
 
       <button type="submit" class="btn-primary"><?= $isSetup ? 'Buat Akun & Masuk' : 'Masuk' ?></button>
     </form>
+
+    <a href="../index.html" class="btn-secondary auth-back">← Kembali ke Halaman Utama</a>
   </main>
 </body>
 </html>
