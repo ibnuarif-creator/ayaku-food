@@ -272,7 +272,7 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
 }
 .slideshow__img{
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  opacity:0; transition:opacity 1s var(--ease);
+  opacity:0; transition:opacity .6s var(--ease);
 }
 .slideshow__img.is-active{ opacity:1; }
 

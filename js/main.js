@@ -45,7 +45,7 @@
 
     var current = 0;
     var timer = null;
-    var INTERVAL_MS = 3000;
+    var INTERVAL_MS = 1500;
 
     function goTo(index) {
       slides[current].classList.remove("is-active");
