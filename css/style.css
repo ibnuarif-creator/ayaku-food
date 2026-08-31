@@ -390,6 +390,10 @@ p{ margin:0 0 1em; color:var(--ink-soft); }
 .footer__bottom{ padding:22px 0; text-align:center; font-size:.82rem; }
 .footer__bottom-inner{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
 .footer__bottom-inner p{ margin:0; }
+.footer__credit{ color:rgba(255,255,255,.55); }
+.footer__credit::before{ content:"·"; margin-right:14px; color:rgba(255,255,255,.3); }
+.footer__credit a{ color:var(--orange); font-weight:600; }
+.footer__credit a:hover{ color:var(--white); }
 .footer__internal-link{
   font-size:.72rem; color:rgba(255,255,255,.35);
   padding:5px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12);
