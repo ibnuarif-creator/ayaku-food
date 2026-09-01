@@ -79,8 +79,13 @@
       });
     });
 
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
+    // Only pause-on-hover for devices with real mouse hover — on touch devices,
+    // browsers can synthesize a "mouseenter" on first tap, which would otherwise
+    // freeze the slideshow the moment someone touches the photo.
+    if (window.matchMedia("(hover: hover)").matches) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+    }
 
     start();
   })();
